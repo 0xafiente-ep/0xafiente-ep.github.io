@@ -1,0 +1,888 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>科科窝_科科窝品牌官网_科科窝生活方式社区</title>
+<meta name="description" content="科科窝是面向探索者的生活方式品牌，提供科科窝主题内容、社区活动与精选好物，分享科科窝的生活美学与成长故事。">
+<meta name="keywords" content="科科窝,科科窝品牌,科科窝社区,科科窝生活">
+<link rel="preconnect" href="https://images.unsplash.com">
+<style>
+:root{
+  --primary:#1f7a6b;
+  --primary-dark:#14574c;
+  --primary-light:#e4f3f0;
+  --accent:#e2a03f;
+  --ink:#1d2b29;
+  --muted:#5a6b68;
+  --line:#d6e3e0;
+  --bg:#f6faf9;
+  --white:#ffffff;
+  --radius:16px;
+  --shadow:0 10px 30px rgba(20,87,76,.10);
+  --maxw:1160px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  font-family:"PingFang SC","Microsoft YaHei","Hiragino Sans GB",system-ui,-apple-system,"Segoe UI",sans-serif;
+  color:var(--ink);
+  background:var(--bg);
+  line-height:1.75;
+  font-size:1rem;
+  -webkit-font-smoothing:antialiased;
+}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit;text-decoration:none}
+ul,ol{margin:0;padding:0;list-style:none}
+h1,h2,h3,h4{margin:0;line-height:1.35;font-weight:700}
+.wrap{width:92%;max-width:var(--maxw);margin:0 auto}
+.visually-hidden{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* ===== Header ===== */
+.site-header{
+  position:sticky;top:0;z-index:60;
+  background:rgba(255,255,255,.92);
+  backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line);
+}
+.header-inner{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.7rem 0}
+.logo{display:flex;align-items:center;gap:.55rem;font-size:1.35rem;font-weight:800;color:var(--primary-dark);letter-spacing:.5px}
+.logo-mark{
+  width:2.1rem;height:2.1rem;border-radius:10px;
+  background:linear-gradient(140deg,var(--primary),#3fb3a0);
+  color:#fff;display:grid;place-items:center;font-size:1rem;font-weight:800;
+  box-shadow:0 6px 16px rgba(31,122,107,.28);
+}
+.nav-toggle{
+  display:inline-flex;flex-direction:column;gap:4px;justify-content:center;
+  width:2.6rem;height:2.4rem;border:1px solid var(--line);border-radius:10px;
+  background:var(--white);cursor:pointer;padding:.5rem;
+}
+.nav-toggle span{height:2px;background:var(--primary-dark);border-radius:2px;transition:.25s}
+.nav-toggle[aria-expanded="true"] span:nth-child(1){transform:translateY(6px) rotate(45deg)}
+.nav-toggle[aria-expanded="true"] span:nth-child(2){opacity:0}
+.nav-toggle[aria-expanded="true"] span:nth-child(3){transform:translateY(-6px) rotate(-45deg)}
+.main-nav{
+  position:absolute;left:0;right:0;top:100%;
+  background:var(--white);border-bottom:1px solid var(--line);
+  max-height:0;overflow:hidden;transition:max-height .32s ease;
+}
+.main-nav.open{max-height:420px}
+.main-nav ul{display:flex;flex-direction:column;padding:.4rem 4% .8rem}
+.main-nav a{display:block;padding:.75rem .2rem;border-bottom:1px dashed var(--line);color:var(--ink);font-weight:600}
+.main-nav a:hover,.main-nav a:focus-visible{color:var(--primary);outline:none}
+.nav-cta{
+  display:none;
+  background:var(--primary);color:#fff;padding:.6rem 1.2rem;border-radius:999px;
+  font-weight:700;font-size:.92rem;transition:.25s;border:none;cursor:pointer;
+  box-shadow:0 8px 18px rgba(31,122,107,.25);
+}
+.nav-cta:hover{background:var(--primary-dark);transform:translateY(-2px)}
+
+/* ===== Buttons ===== */
+.btn{
+  display:inline-flex;align-items:center;gap:.45rem;
+  padding:.8rem 1.5rem;border-radius:999px;font-weight:700;font-size:.95rem;
+  border:1px solid transparent;cursor:pointer;transition:.25s;
+}
+.btn-primary{background:var(--primary);color:#fff;box-shadow:0 10px 24px rgba(31,122,107,.28)}
+.btn-primary:hover{background:var(--primary-dark);transform:translateY(-2px)}
+.btn-ghost{background:var(--white);color:var(--primary-dark);border-color:var(--line)}
+.btn-ghost:hover{border-color:var(--primary);color:var(--primary)}
+.btn:focus-visible{outline:3px solid rgba(31,122,107,.35);outline-offset:2px}
+
+/* ===== Hero ===== */
+.hero{
+  position:relative;overflow:hidden;
+  background:linear-gradient(160deg,#e4f3f0 0%,#f6faf9 55%,#fdf7ec 100%);
+  padding:3.2rem 0 3.4rem;
+}
+.hero::after{
+  content:"";position:absolute;width:22rem;height:22rem;border-radius:50%;
+  background:radial-gradient(circle,rgba(226,160,63,.20),transparent 70%);
+  right:-6rem;bottom:-8rem;pointer-events:none;
+}
+.hero-grid{display:grid;gap:2.2rem;align-items:center;position:relative;z-index:1}
+.eyebrow{
+  display:inline-flex;align-items:center;gap:.5rem;background:var(--white);
+  color:var(--primary-dark);border:1px solid var(--line);border-radius:999px;
+  padding:.32rem .9rem;font-size:.82rem;font-weight:700;letter-spacing:.5px;
+}
+.hero h1{font-size:2.1rem;margin:1rem 0 .9rem;letter-spacing:-.5px}
+.hero h1 em{font-style:normal;color:var(--primary)}
+.hero p.lead{color:var(--muted);font-size:1.02rem;margin:0 0 1.5rem;max-width:38em}
+.hero-actions{display:flex;flex-wrap:wrap;gap:.8rem}
+.hero-stats{display:flex;flex-wrap:wrap;gap:1.4rem;margin-top:2rem}
+.hero-stats div{min-width:5.5rem}
+.hero-stats strong{display:block;font-size:1.5rem;color:var(--primary-dark);line-height:1.2}
+.hero-stats span{font-size:.82rem;color:var(--muted)}
+.hero-media{border-radius:22px;overflow:hidden;box-shadow:var(--shadow);position:relative}
+.hero-media img{aspect-ratio:4/3;object-fit:cover}
+
+/* ===== Section base ===== */
+section{padding:3.4rem 0}
+.section-head{max-width:44em;margin-bottom:2rem}
+.section-head .tag{
+  color:var(--primary);font-weight:800;font-size:.82rem;letter-spacing:2px;text-transform:uppercase;
+}
+.section-head h2{font-size:1.65rem;margin:.5rem 0 .7rem}
+.section-head p{color:var(--muted);margin:0}
+.alt-bg{background:var(--white);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+
+/* ===== Cards / Grid ===== */
+.grid{display:grid;gap:1.3rem}
+.grid-3{grid-template-columns:1fr}
+.grid-2{grid-template-columns:1fr}
+.card{
+  background:var(--white);border:1px solid var(--line);border-radius:var(--radius);
+  overflow:hidden;display:flex;flex-direction:column;transition:.28s;
+}
+.card:hover{transform:translateY(-5px);box-shadow:var(--shadow);border-color:#bfded8}
+.card-media img{aspect-ratio:16/10;object-fit:cover;transition:.4s}
+.card:hover .card-media img{transform:scale(1.05)}
+.card-body{padding:1.2rem 1.2rem 1.4rem;flex:1;display:flex;flex-direction:column}
+.card-body h3{font-size:1.1rem;margin-bottom:.5rem}
+.card-body p{color:var(--muted);font-size:.93rem;margin:0 0 1rem;flex:1}
+.card-meta{display:flex;align-items:center;justify-content:space-between;gap:.6rem;font-size:.82rem;color:var(--muted)}
+.pill{
+  display:inline-block;background:var(--primary-light);color:var(--primary-dark);
+  border-radius:999px;padding:.16rem .7rem;font-size:.76rem;font-weight:700;
+}
+
+/* ===== Filter bar ===== */
+.filter-bar{display:flex;flex-wrap:wrap;gap:.6rem;margin-bottom:1.6rem;align-items:center}
+.chip{
+  background:var(--white);border:1px solid var(--line);color:var(--muted);
+  padding:.5rem 1.05rem;border-radius:999px;font-weight:600;font-size:.88rem;cursor:pointer;transition:.22s;
+}
+.chip:hover{border-color:var(--primary);color:var(--primary-dark)}
+.chip.active{background:var(--primary);border-color:var(--primary);color:#fff;box-shadow:0 6px 16px rgba(31,122,107,.24)}
+.chip:focus-visible{outline:3px solid rgba(31,122,107,.3);outline-offset:2px}
+.search-box{display:flex;gap:.5rem;flex:1;min-width:13rem;max-width:24rem}
+.search-box input{
+  flex:1;border:1px solid var(--line);border-radius:999px;padding:.55rem 1rem;
+  font-size:.9rem;color:var(--ink);background:var(--white);font-family:inherit;
+}
+.search-box input:focus{outline:none;border-color:var(--primary);box-shadow:0 0 0 3px rgba(31,122,107,.14)}
+.search-result{font-size:.85rem;color:var(--muted);margin-bottom:1rem}
+.no-result{display:none;padding:1.4rem;border:1px dashed var(--line);border-radius:var(--radius);color:var(--muted);text-align:center}
+.no-result.show{display:block}
+
+/* ===== About intro ===== */
+.intro-grid{display:grid;gap:2rem;align-items:center}
+.intro-img{border-radius:clamp(16px,3vw,22px);overflow:hidden;box-shadow:var(--shadow)}
+.intro-img img{aspect-ratio:5/4;object-fit:cover}
+.intro-text h2{font-size:1.6rem;margin-bottom:.9rem}
+.intro-text p{color:var(--muted);margin:0 0 1rem}
+.check-list li{display:flex;gap:.6rem;align-items:flex-start;margin-bottom:.7rem;font-size:.95rem}
+.check-list li::before{
+  content:"✓";color:#fff;background:var(--primary);width:1.35rem;height:1.35rem;
+  border-radius:50%;display:grid;place-items:center;font-size:.78rem;flex:0 0 auto;margin-top:.18rem;font-weight:800;
+}
+
+/* ===== Featured story ===== */
+.story{
+  display:grid;gap:0;background:var(--white);border:1px solid var(--line);
+  border-radius:22px;overflow:hidden;box-shadow:var(--shadow);
+}
+.story-media img{aspect-ratio:16/10;object-fit:cover;height:100%}
+.story-body{padding:1.6rem}
+.story-body h3{font-size:1.3rem;margin:.6rem 0 .8rem}
+.story-body p{color:var(--muted);font-size:.95rem}
+.story-actions{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:1.2rem;align-items:center}
+.action-btn{
+  display:inline-flex;align-items:center;gap:.4rem;border:1px solid var(--line);
+  background:var(--white);border-radius:999px;padding:.5rem 1rem;font-size:.86rem;
+  font-weight:700;color:var(--muted);cursor:pointer;transition:.22s;font-family:inherit;
+}
+.action-btn:hover{border-color:var(--primary);color:var(--primary-dark);transform:translateY(-1px)}
+.action-btn.liked{background:var(--primary);border-color:var(--primary);color:#fff}
+.action-btn.saved{background:var(--accent);border-color:var(--accent);color:#fff}
+.action-btn:focus-visible{outline:3px solid rgba(31,122,107,.3);outline-offset:2px}
+
+/* ===== Numbers band ===== */
+.band{
+  background:linear-gradient(140deg,var(--primary-dark),var(--primary));
+  color:#fff;border-radius:22px;padding:2.4rem 1.6rem;
+  display:grid;gap:1.6rem;text-align:center;
+}
+.band strong{display:block;font-size:2rem;line-height:1.1;letter-spacing:-.5px}
+.band span{font-size:.88rem;color:rgba(255,255,255,.82)}
+
+/* ===== FAQ ===== */
+.faq-item{background:var(--white);border:1px solid var(--line);border-radius:14px;margin-bottom:.9rem;overflow:hidden}
+.faq-q{
+  width:100%;text-align:left;background:none;border:none;font-family:inherit;
+  font-size:1rem;font-weight:700;color:var(--ink);padding:1.05rem 1.2rem;
+  display:flex;justify-content:space-between;gap:1rem;align-items:center;cursor:pointer;
+}
+.faq-q:hover{color:var(--primary)}
+.faq-q:focus-visible{outline:3px solid rgba(31,122,107,.3);outline-offset:-3px}
+.faq-q .sign{color:var(--primary);font-size:1.3rem;flex:0 0 auto;transition:.25s}
+.faq-item.open .sign{transform:rotate(45deg)}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .3s ease}
+.faq-a p{margin:0;padding:0 1.2rem 1.15rem;color:var(--muted);font-size:.94rem}
+
+/* ===== CTA ===== */
+.cta-box{
+  background:linear-gradient(150deg,#fdf7ec,#e4f3f0);
+  border:1px solid var(--line);border-radius:22px;padding:2.2rem 1.6rem;text-align:center;
+}
+.cta-box h2{font-size:1.55rem;margin-bottom:.8rem}
+.cta-box p{color:var(--muted);max-width:38em;margin:0 auto 1.5rem}
+.cta-form{display:flex;flex-wrap:wrap;gap:.7rem;justify-content:center;max-width:32rem;margin:0 auto}
+.cta-form input{
+  flex:1;min-width:12rem;border:1px solid var(--line);border-radius:999px;
+  padding:.8rem 1.2rem;font-size:.92rem;font-family:inherit;background:var(--white);
+}
+.cta-form input:focus{outline:none;border-color:var(--primary);box-shadow:0 0 0 3px rgba(31,122,107,.14)}
+.form-msg{margin-top:.9rem;font-size:.88rem;font-weight:700;color:var(--primary-dark);min-height:1.3em}
+
+/* ===== Footer ===== */
+.site-footer{background:#12312c;color:#c7dbd7;padding:2.8rem 0 1.4rem;margin-top:1rem}
+.footer-grid{display:grid;gap:1.8rem}
+.site-footer h3{color:#fff;font-size:1rem;margin-bottom:.9rem}
+.site-footer a{color:#c7dbd7;font-size:.9rem}
+.site-footer a:hover{color:#fff;text-decoration:underline}
+.footer-links li{margin-bottom:.55rem}
+.footer-bottom{
+  border-top:1px solid rgba(255,255,255,.14);margin-top:2rem;padding-top:1.1rem;
+  font-size:.82rem;color:#9dbbb5;display:flex;flex-wrap:wrap;gap:.6rem;justify-content:space-between;
+}
+.footer-logo{font-size:1.25rem;font-weight:800;color:#fff;display:flex;align-items:center;gap:.5rem;margin-bottom:.8rem}
+
+/* ===== Toast & back to top ===== */
+.toast{
+  position:fixed;left:50%;bottom:1.6rem;transform:translate(-50%,1.4rem);
+  background:var(--primary-dark);color:#fff;padding:.7rem 1.3rem;border-radius:999px;
+  font-size:.88rem;font-weight:700;opacity:0;pointer-events:none;transition:.28s;z-index:99;
+  box-shadow:0 12px 26px rgba(0,0,0,.22);
+}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.to-top{
+  position:fixed;right:1rem;bottom:1.2rem;width:2.9rem;height:2.9rem;border-radius:50%;
+  border:none;background:var(--primary);color:#fff;font-size:1.1rem;cursor:pointer;
+  box-shadow:0 10px 22px rgba(31,122,107,.34);opacity:0;pointer-events:none;transition:.28s;z-index:80;
+}
+.to-top.show{opacity:1;pointer-events:auto}
+.to-top:hover{background:var(--primary-dark)}
+
+/* ===== Responsive ===== */
+@media (min-width:768px){
+  .hero{padding:4.4rem 0 4.6rem}
+  .hero h1{font-size:2.6rem}
+  .grid-2{grid-template-columns:repeat(2,1fr)}
+  .grid-3{grid-template-columns:repeat(2,1fr)}
+  .band{grid-template-columns:repeat(4,1fr);padding:2.6rem 2rem}
+  .footer-grid{grid-template-columns:1.4fr 1fr 1fr}
+  .intro-grid{grid-template-columns:1fr 1fr;gap:2.6rem}
+  .story{grid-template-columns:1.05fr 1fr}
+  .story-body{padding:2rem 2.2rem}
+  .section-head h2{font-size:1.9rem}
+  .cta-box{padding:3rem 2.4rem}
+}
+@media (min-width:1024px){
+  .nav-toggle{display:none}
+  .main-nav{
+    position:static;max-height:none;overflow:visible;background:transparent;border:none;
+  }
+  .main-nav ul{flex-direction:row;gap:.3rem;padding:0}
+  .main-nav a{border:none;padding:.5rem .9rem;border-radius:999px;font-size:.93rem}
+  .main-nav a:hover,.main-nav a.active{background:var(--primary-light);color:var(--primary-dark)}
+  .nav-cta{display:inline-flex}
+  .grid-3{grid-template-columns:repeat(3,1fr)}
+  .hero-grid{grid-template-columns:1.05fr .95fr;gap:3rem}
+  .hero-media img{aspect-ratio:5/4}
+  .footer-grid{grid-template-columns:1.6fr 1fr 1fr 1fr}
+  section{padding:4.2rem 0}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important}
+  html{scroll-behavior:auto}
+}
+</style>
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@graph":[
+    {
+      "@type":"Organization",
+      "@id":"https://www.kekewo.example/#organization",
+      "name":"科科窝",
+      "url":"https://www.kekewo.example/",
+      "logo":"https://www.kekewo.example/logo.png",
+      "description":"科科窝是面向探索者的生活方式品牌，包含科科窝主题内容、社区活动与精选好物。",
+      "foundingDate":"2018",
+      "address":{"@type":"PostalAddress","addressCountry":"CN"}
+    },
+    {
+      "@type":"WebSite",
+      "@id":"https://www.kekewo.example/#website",
+      "url":"https://www.kekewo.example/",
+      "name":"科科窝",
+      "inLanguage":"zh-CN",
+      "publisher":{"@id":"https://www.kekewo.example/#organization"}
+    }
+  ]
+}
+</script>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="logo" href="#top" aria-label="科科窝 首页">
+      <span class="logo-mark" aria-hidden="true">科</span>
+      科科窝
+    </a>
+    <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="mainNav" aria-label="展开导航菜单">
+      <span></span><span></span><span></span>
+    </button>
+    <nav class="main-nav" id="mainNav" aria-label="主导航">
+      <ul>
+        <li><a href="#top">首页</a></li>
+        <li><a href="#about">关于科科窝</a></li>
+        <li><a href="#journal">科科窝观察</a></li>
+        <li><a href="#story">本期故事</a></li>
+        <li><a href="#faq">常见问答</a></li>
+        <li><a href="#join">加入社区</a></li>
+      </ul>
+    </nav>
+    <button class="nav-cta" id="headerCta">预约体验</button>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- HERO -->
+  <section class="hero" aria-labelledby="heroTitle">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="eyebrow">科科窝 · 生活方式社区</span>
+        <h1 id="heroTitle">在科科窝，把日常过成<em>值得反复回想</em>的样子</h1>
+        <p class="lead">
+          科科窝是一个专注生活探索的品牌与社区。我们用真实的记录、可复用的方法与彼此鼓励的场域，
+          陪伴每一位愿意认真过日子的人，从一个小习惯出发，慢慢搭起属于自己的生活坐标系。
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#journal">阅读科科窝观察</a>
+          <a class="btn btn-ghost" href="#about">了解品牌主张</a>
+        </div>
+        <div class="hero-stats">
+          <div><strong>8 年</strong><span>持续记录与陪伴</span></div>
+          <div><strong>240+</strong><span>社区共创案例</span></div>
+          <div><strong>36 座</strong><span>城市伙伴站点</span></div>
+        </div>
+      </div>
+      <div class="hero-media">
+        <img src="https://images.unsplash.com/photo-1499750310107-5fef28a66643?auto=format&fit=crop&w=900&q=80"
+             alt="科科窝社区成员在窗边书桌上整理手账与笔记，阳光洒落桌面" width="900" height="675" fetchpriority="high">
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about" class="alt-bg" aria-labelledby="aboutTitle">
+    <div class="wrap">
+      <div class="intro-grid">
+        <div class="intro-img">
+          <img src="https://images.unsplash.com/photo-1521737604893-d14cc237f11d?auto=format&fit=crop&w=800&q=80"
+               alt="科科窝伙伴围坐在木质长桌旁交流生活计划，气氛轻松" width="800" height="640" loading="lazy">
+        </div>
+        <div class="intro-text">
+          <span class="tag" style="color:var(--primary);font-weight:800;font-size:.82rem;letter-spacing:2px;">ABOUT KEKEWO</span>
+          <h2 id="aboutTitle">我们相信，好的生活不是被安排出来的</h2>
+          <p>
+            科科窝起步于一次很小的尝试：几位朋友把各自的周末记录整理成共享文档，没想到逐渐吸引来越来越多愿意认真生活的人。
+            今天，科科窝已经发展为一个内容品牌与线下社区并行的组织，覆盖书写、收纳、轻运动、手作与居所打理等生活维度。
+          </p>
+          <p>
+            我们不提供速成答案，而是分享经过反复验证的日常方法。在科科窝，每一个人既是记录者，也是他人的参考样本。
+          </p>
+          <ul class="check-list">
+            <li>以真实记录为核心，拒绝包装过度的生活想象。</li>
+            <li>以可复用方法为交付，让改变真正发生在明天早上。</li>
+            <li>以彼此陪伴为方式，用社区节奏替代孤独的坚持。</li>
+            <li>以长期主义为底色，允许慢一点，也允许重来一次。</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- JOURNAL / FILTER -->
+  <section id="journal" aria-labelledby="journalTitle">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="tag">KEKEWO JOURNAL</span>
+        <h2 id="journalTitle">科科窝观察：来自社区一线的真实记录</h2>
+        <p>按主题筛选科科窝的内容笔记，或直接搜索关键词，找到与你当下最相关的那一篇。</p>
+      </div>
+
+      <div class="filter-bar">
+        <div class="search-box">
+          <label for="siteSearch" class="visually-hidden">搜索科科窝内容</label>
+          <input type="search" id="siteSearch" placeholder="搜索科科窝笔记，如：收纳 / 晨间 / 手作">
+        </div>
+        <button class="chip active" data-tag="all">全部</button>
+        <button class="chip" data-tag="书写">书写</button>
+        <button class="chip" data-tag="居所">居所</button>
+        <button class="chip" data-tag="运动">运动</button>
+        <button class="chip" data-tag="手作">手作</button>
+      </div>
+
+      <p class="search-result" id="searchResult" aria-live="polite">共 6 篇科科窝笔记</p>
+
+      <div class="grid grid-3" id="cardGrid">
+
+        <article class="card" data-tag="书写" data-keywords="晨间 手账 记录 科科窝">
+          <div class="card-media">
+            <img src="https://images.unsplash.com/photo-1517842645767-c639042777db?auto=format&fit=crop&w=700&q=80"
+                 alt="科科窝书写课上摊开的笔记本与钢笔，记录晨间三件小事" width="700" height="438" loading="lazy">
+          </div>
+          <div class="card-body">
+            <h3>晨间三行：科科窝最受欢迎的低成本习惯</h3>
+            <p>不需要仪式感道具，一支笔、三行字，就能把混乱的早晨整理成可执行的清单。这是科科窝社区参与人数最多的练习。</p>
+            <div class="card-meta"><span class="pill">书写</span><span>2026 年 11 月</span></div>
+          </div>
+        </article>
+
+        <article class="card" data-tag="居所" data-keywords="收纳 空间 整理 科科窝">
+          <div class="card-media">
+            <img src="https://images.unsplash.com/photo-1484154218962-a197022b5858?auto=format&fit=crop&w=700&q=80"
+                 alt="科科窝成员整理后的厨房台面，调料瓶与木勺分区摆放" width="700" height="438" loading="lazy">
+          </div>
+          <div class="card-body">
+            <h3>先动线、后收纳：科科窝空间整理的第一原则</h3>
+            <p>收纳盒不是起点。科科窝的整理顾问建议先观察一周的行动轨迹，再决定每一件物品该停在哪里，这样才不会三个月后反弹。</p>
+            <div class="card-meta"><span class="pill">居所</span><span>2026 年 10 月</span></div>
+          </div>
+        </article>
+
+        <article class="card" data-tag="运动" data-keywords="轻运动 步行 拉伸 科科窝">
+          <div class="card-media">
+            <img src="https://images.unsplash.com/photo-1476480862126-209bfaa8edc8?auto=format&fit=crop&w=700&q=80"
+                 alt="黄昏时分公园慢跑道上的行人，科科窝轻运动小组的日常场景" width="700" height="438" loading="lazy">
+          </div>
+          <div class="card-body">
+            <h3>二十分钟步行：把科科窝轻运动放进通勤里</h3>
+            <p>不必等到下班后换装备。科科窝的运动小组用「提前一站下车」的方式，让每周三次的轻运动自然融入生活节奏。</p>
+            <div class="card-meta"><span class="pill">运动</span><span>2026 年 10 月</span></div>
+          </div>
+        </article>
+
+        <article class="card" data-tag="手作" data-keywords="手作 木器 修复 科科窝">
+          <div class="card-media">
+            <img src="https://images.unsplash.com/photo-1452860606245-08befc0ff44b?auto=format&fit=crop&w=700&q=80"
+                 alt="科科窝手作工作台上打磨木器的工具与半成品托盘" width="700" height="438" loading="lazy">
+          </div>
+          <div class="card-body">
+            <h3>修一件旧物：科科窝手作课里的耐心训练</h3>
+            <p>把一只松动的木托盘重新打磨上蜡，需要九十分钟。科科窝手作导师说，这九十分钟里最珍贵的是「不着急」的能力。</p>
+            <div class="card-meta"><span class="pill">手作</span><span>2026 年 9 月</span></div>
+          </div>
+        </article>
+
+        <article class="card" data-tag="书写" data-keywords="复盘 月度 总结 科科窝">
+          <div class="card-media">
+            <img src="https://images.unsplash.com/photo-1434030216411-0b793f4b4173?auto=format&fit=crop&w=700&q=80"
+                 alt="科科窝月度复盘分享会上，成员面对笔记本交流心得" width="700" height="438" loading="lazy">
+          </div>
+          <div class="card-body">
+            <h3>月度复盘怎么写：科科窝的四问四答版本</h3>
+            <p>「这个月哪件事让我感觉充实」「哪件事其实可以不做」——科科窝把复盘简化成四个问题，写完不超过十五分钟。</p>
+            <div class="card-meta"><span class="pill">书写</span><span>2026 年 9 月</span></div>
+          </div>
+        </article>
+
+        <article class="card" data-tag="居所" data-keywords="阳台 绿植 光线 科科窝">
+          <div class="card-media">
+            <img src="https://images.unsplash.com/photo-1485955900006-10f4d324d411?auto=format&fit=crop&w=700&q=80"
+                 alt="科科窝居所笔记中的阳台一角，几盆绿植沿窗台排开" width="700" height="438" loading="lazy">
+          </div>
+          <div class="card-body">
+            <h3>给阳台做减法：科科窝绿植清单的更新版</h3>
+            <p>不是种得越多越好。科科窝把常见阳台植物按光照与浇水频率重新排序，帮新手用户把养活率稳定在可预期的水平。</p>
+            <div class="card-meta"><span class="pill">居所</span><span>2026 年 8 月</span></div>
+          </div>
+        </article>
+
+      </div>
+
+      <p class="no-result" id="noResult">没有找到匹配的科科窝笔记，试试更换关键词或切换主题筛选。</p>
+    </div>
+  </section>
+
+  <!-- FEATURED STORY -->
+  <section class="alt-bg" id="story" aria-labelledby="storyTitle">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="tag">FEATURED STORY</span>
+        <h2 id="storyTitle">本期故事：一间三十平米的小屋，如何装下四季</h2>
+        <p>科科窝采访了成员林疏，记录她把出租屋改造成可长期居住的居所的全过程。</p>
+      </div>
+
+      <article class="story">
+        <div class="story-media">
+          <img src="https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?auto=format&fit=crop&w=900&q=80"
+               alt="科科窝本期故事主角的小屋客厅，浅木色家具与自然采光" width="900" height="640" loading="lazy">
+        </div>
+        <div class="story-body">
+          <span class="pill">居所 · 访谈</span>
+          <h3>林疏：我没有装修，只是把生活挪了一遍位置</h3>
+          <p>
+            林疏在城市的第七个年头搬进了这间三十平米的小屋。和大多数租房的人一样，她不能动墙体、不能换地板，
+            能决定的事少得可怜。但在科科窝的居所工作坊里，她学到第一句话是：「先别急着买东西，先看看你每天怎么走路。」
+          </p>
+          <p>
+            她用两周时间记录自己的动线：进门先放包、再换鞋、然后冲进厨房烧水。根据这条路径，
+            她把原先摆在正中央的书桌挪到窗边，把进门处的一组矮柜清空，专门留给钥匙、口罩和帆布袋。
+            「东西有了固定的停靠点，屋子就不再乱。」她说。
+          </p>
+          <p>
+            整个改造花费不到两千元，主要用在可拆卸的置物架与照明上。她坚持的一点是：
+            「所有东西都要能带走。科科窝教会我，好的居所不是买下来的，而是养出来的。」
+          </p>
+          <div class="story-actions">
+            <button class="action-btn" id="likeBtn" aria-pressed="false">♡ 点赞 <span id="likeCount">128</span></button>
+            <button class="action-btn" id="saveBtn" aria-pressed="false">☆ 收藏</button>
+            <button class="action-btn" id="copyBtn">⧉ 复制链接</button>
+            <button class="action-btn" id="shareBtn">↗ 分享给小窝友</button>
+          </div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- BAND -->
+  <section aria-labelledby="bandTitle">
+    <div class="wrap">
+      <h2 id="bandTitle" class="visually-hidden">科科窝社区数据</h2>
+      <div class="band">
+        <div><strong>240+</strong><span>社区共创的生活案例</span></div>
+        <div><strong>36 座</strong><span>城市伙伴站点线下共学</span></div>
+        <div><strong>12 期</strong><span>年度科科窝主题工作坊</span></div>
+        <div><strong>92%</strong><span>成员表示习惯延续超过半年</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- VALUES / HOW -->
+  <section id="how" aria-labelledby="howTitle">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="tag">HOW IT WORKS</span>
+        <h2 id="howTitle">科科窝的三种参与方式</h2>
+        <p>无论你处在生活整理的第一天，还是已经坚持了很久，都能在科科窝找到合适的位置。</p>
+      </div>
+      <div class="grid grid-3">
+        <article class="card">
+          <div class="card-media">
+            <img src="https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=700&q=80"
+                 alt="科科窝线上共学场景，成员在屏幕前记录学习笔记" width="700" height="438" loading="lazy">
+          </div>
+          <div class="card-body">
+            <h3>共学小组</h3>
+            <p>每两周一次的小组共学，围绕一个生活主题展开，从发现问题到写下自己的方法，全程不超过九十分钟。</p>
+            <a class="card-meta" href="#join"><span class="pill">线上参与</span><span>查看开放名额 →</span></a>
+          </div>
+        </article>
+        <article class="card">
+          <div class="card-media">
+            <img src="https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&fit=crop&w=700&q=80"
+                 alt="科科窝工作坊现场，导师与参与者在桌边讨论材料" width="700" height="438" loading="lazy">
+          </div>
+          <div class="card-body">
+            <h3>主题工作坊</h3>
+            <p>面向具体场景的动手课程，包含手作修复、空间的动线重排与月度复盘写作，参与者带着成品和一套方法离开。</p>
+            <a class="card-meta" href="#join"><span class="pill">线下参与</span><span>查看开放名额 →</span></a>
+          </div>
+        </article>
+        <article class="card">
+          <div class="card-media">
+            <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=700&q=80"
+                 alt="科科窝成员在长桌旁讨论社区刊物选题与排版" width="700" height="438" loading="lazy">
+          </div>
+          <div class="card-body">
+            <h3>内容共创</h3>
+            <p>把你的真实记录写成科科窝笔记，经过编辑的共建后发布。我们更看重过程细节，而不是漂亮结论。</p>
+            <a class="card-meta" href="#join"><span class="pill">长期参与</span><span>查看开放名额 →</span></a>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="alt-bg" id="faq" aria-labelledby="faqTitle">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="tag">FAQ</span>
+        <h2 id="faqTitle">关于科科窝的常见问答</h2>
+        <p>来自社区新成员最常提出的几个问题，可按需展开查看。</p>
+      </div>
+
+      <div class="faq-list">
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">加入科科窝需要具备什么基础？<span class="sign" aria-hidden="true">+</span></button>
+          <div class="faq-a"><p>没有任何基础要求。科科窝的内容都从最小可执行的动作开始，例如晨间三行、进门处清空一个角落、每周一次二十分钟步行。真正需要的只是愿意给自己的日常留出一点观察时间。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">科科窝的线上内容与线下活动有区别吗？<span class="sign" aria-hidden="true">+</span></button>
+          <div class="faq-a"><p>线上侧重方法与记录，适合随时查阅、反复对照；线下工作坊侧重动手与反馈，比如现场打磨木器、重新规划动线。两者共用一套方法论，建议先读内容再参加工作坊。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">科科窝的笔记可以投稿吗？<span class="sign" aria-hidden="true">+</span></button>
+          <div class="faq-a"><p>可以。我们更欢迎带有过程细节的记录，例如失败的那一版方案、中途放弃又重启的片段。投稿前可以先通过页面下方的入口留下联系方式，编辑会在五个工作日内回复。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">坚持了很久却没有明显变化，是方法不对吗？<span class="sign" aria-hidden="true">+</span></button>
+          <div class="faq-a"><p>不一定。生活类习惯的反馈往往滞后，科科窝建议把观察周期拉长到八到十二周，只记录「是否做了」，暂不评价「做得好不好」。多数成员在复盘时才发现，变化早已发生。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">科科窝的内容是否有更新节奏？<span class="sign" aria-hidden="true">+</span></button>
+          <div class="faq-a"><p>整体保持每月六到八篇笔记与一期主题工作坊的节奏。每年的十二月，我们会发布下一年度的主题路线图，方便社区成员提前安排参与计划。</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- JOIN CTA -->
+  <section id="join" aria-labelledby="joinTitle">
+    <div class="wrap">
+      <div class="cta-box">
+        <h2 id="joinTitle">成为科科窝的一员</h2>
+        <p>留下邮箱，我们会把最新的科科窝笔记与工作坊名额第一时间发给你。每周一封，不打扰，可随时退出。</p>
+        <form class="cta-form" id="joinForm" novalidate>
+          <label for="joinEmail" class="visually-hidden">邮箱地址</label>
+          <input type="email" id="joinEmail" placeholder="请输入你的邮箱" required>
+          <button class="btn btn-primary" type="submit">订阅科科窝通讯</button>
+        </form>
+        <p class="form-msg" id="formMsg" aria-live="polite"></p>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer" aria-label="页脚">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-logo"><span class="logo-mark" aria-hidden="true">科</span> 科科窝</div>
+        <p style="font-size:.9rem;color:#a9c6c0;margin:0;max-width:26em;">
+          科科窝，面向探索者的生活方式品牌与社区。我们以真实记录与可复用方法，陪伴每一个人把日常过得更踏实。
+        </p>
+      </div>
+      <div>
+        <h3>浏览</h3>
+        <ul class="footer-links">
+          <li><a href="#about">关于科科窝</a></li>
+          <li><a href="#journal">科科窝观察</a></li>
+          <li><a href="#story">本期故事</a></li>
+          <li><a href="#how">参与方式</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>支持</h3>
+        <ul class="footer-links">
+          <li><a href="#faq">常见问答</a></li>
+          <li><a href="#join">订阅通讯</a></li>
+          <li><a href="#join">投稿入口</a></li>
+          <li><a href="#top">返回首页</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>联系</h3>
+        <ul class="footer-links">
+          <li>邮箱：hello@kekewo.example</li>
+          <li>时间：周一至周五 10:00–18:00</li>
+          <li>城市伙伴：覆盖 36 座城市</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 科科窝 版权所有</span>
+      <span>科科窝生活方式社区 · 记录日常，彼此陪伴</span>
+    </div>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<button class="to-top" id="toTop" aria-label="回到页面顶部">↑</button>
+
+<script>
+(function(){
+  "use strict";
+
+  /* 移动端导航折叠 */
+  var navToggle = document.getElementById('navToggle');
+  var mainNav = document.getElementById('mainNav');
+  navToggle.addEventListener('click', function(){
+    var open = mainNav.classList.toggle('open');
+    navToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    navToggle.setAttribute('aria-label', open ? '收起导航菜单' : '展开导航菜单');
+  });
+  mainNav.addEventListener('click', function(e){
+    if(e.target.tagName === 'A'){
+      mainNav.classList.remove('open');
+      navToggle.setAttribute('aria-expanded','false');
+    }
+  });
+
+  /* Toast */
+  var toast = document.getElementById('toast');
+  var toastTimer = null;
+  function showToast(msg){
+    toast.textContent = msg;
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toast.classList.remove('show'); }, 2200);
+  }
+
+  /* 主题筛选 + 搜索 */
+  var chips = Array.prototype.slice.call(document.querySelectorAll('.chip'));
+  var cards = Array.prototype.slice.call(document.querySelectorAll('#cardGrid .card'));
+  var searchInput = document.getElementById('siteSearch');
+  var searchResult = document.getElementById('searchResult');
+  var noResult = document.getElementById('noResult');
+  var activeTag = 'all';
+
+  function applyFilter(){
+    var kw = searchInput.value.trim().toLowerCase();
+    var visible = 0;
+    cards.forEach(function(card){
+      var tag = card.getAttribute('data-tag');
+      var text = (card.textContent + ' ' + (card.getAttribute('data-keywords')||'')).toLowerCase();
+      var matchTag = (activeTag === 'all') || (tag === activeTag);
+      var matchKw = kw === '' || text.indexOf(kw) !== -1;
+      var show = matchTag && matchKw;
+      card.style.display = show ? '' : 'none';
+      if(show) visible++;
+    });
+    searchResult.textContent = '共 ' + visible + ' 篇科科窝笔记' + (kw ? '（关键词：' + searchInput.value.trim() + '）' : '');
+    noResult.classList.toggle('show', visible === 0);
+  }
+
+  chips.forEach(function(chip){
+    chip.addEventListener('click', function(){
+      chips.forEach(function(c){ c.classList.remove('active'); });
+      chip.classList.add('active');
+      activeTag = chip.getAttribute('data-tag');
+      applyFilter();
+    });
+  });
+
+  searchInput.addEventListener('input', applyFilter);
+
+  /* 点赞 */
+  var likeBtn = document.getElementById('likeBtn');
+  var likeCount = document.getElementById('likeCount');
+  var liked = false;
+  likeBtn.addEventListener('click', function(){
+    liked = !liked;
+    var n = parseInt(likeCount.textContent, 10);
+    likeCount.textContent = liked ? n + 1 : n - 1;
+    likeBtn.classList.toggle('liked', liked);
+    likeBtn.setAttribute('aria-pressed', liked ? 'true' : 'false');
+    likeBtn.firstChild.nodeValue = liked ? '♥ 已点赞 ' : '♡ 点赞 ';
+    showToast(liked ? '已为这篇科科窝故事点赞' : '已取消点赞');
+  });
+
+  /* 收藏 */
+  var saveBtn = document.getElementById('saveBtn');
+  var saved = false;
+  saveBtn.addEventListener('click', function(){
+    saved = !saved;
+    saveBtn.classList.toggle('saved', saved);
+    saveBtn.setAttribute('aria-pressed', saved ? 'true' : 'false');
+    saveBtn.textContent = saved ? '★ 已收藏' : '☆ 收藏';
+    showToast(saved ? '已收藏这篇科科窝故事' : '已取消收藏');
+  });
+
+  /* 复制链接 */
+  var copyBtn = document.getElementById('copyBtn');
+  copyBtn.addEventListener('click', function(){
+    var url = window.location.href;
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(url).then(function(){
+        showToast('链接已复制，可以分享给朋友了');
+      }, function(){
+        showToast('复制失败，请手动复制地址栏链接');
+      });
+    }else{
+      showToast('当前浏览器不支持一键复制，请手动复制地址栏链接');
+    }
+  });
+
+  /* 分享提示 */
+  var shareBtn = document.getElementById('shareBtn');
+  shareBtn.addEventListener('click', function(){
+    if(navigator.share){
+      navigator.share({title: document.title, url: window.location.href}).catch(function(){});
+    }else{
+      showToast('已生成分享提示：把本页链接发给小窝友即可');
+    }
+  });
+
+  /* FAQ 折叠 */
+  Array.prototype.forEach.call(document.querySelectorAll('.faq-q'), function(btn){
+    btn.addEventListener('click', function(){
+      var item = btn.parentElement;
+      var panel = item.querySelector('.faq-a');
+      var isOpen = item.classList.contains('open');
+      if(isOpen){
+        item.classList.remove('open');
+        panel.style.maxHeight = '0px';
+        btn.setAttribute('aria-expanded','false');
+      }else{
+        item.classList.add('open');
+        panel.style.maxHeight = panel.scrollHeight + 'px';
+        btn.setAttribute('aria-expanded','true');
+      }
+    });
+  });
+
+  /* 订阅表单 */
+  var joinForm = document.getElementById('joinForm');
+  var joinEmail = document.getElementById('joinEmail');
+  var formMsg = document.getElementById('formMsg');
+  joinForm.addEventListener('submit', function(e){
+    e.preventDefault();
+    var v = joinEmail.value.trim();
+    if(!v){
+      formMsg.textContent = '请先填写邮箱地址。';
+      return;
+    }
+    if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)){
+      formMsg.textContent = '邮箱格式看起来不太对，请再检查一下。';
+      return;
+    }
+    formMsg.textContent = '订阅成功，下一封科科窝通讯会发送到 ' + v;
+    joinEmail.value = '';
+  });
+
+  /* 顶部按钮 */
+  var headerCta = document.getElementById('headerCta');
+  if(headerCta){
+    headerCta.addEventListener('click', function(){
+      window.location.hash = '#join';
+    });
+  }
+
+  /* 回到顶部 */
+  var toTop = document.getElementById('toTop');
+  window.addEventListener('scroll', function(){
+    toTop.classList.toggle('show', window.scrollY > 520);
+  }, {passive:true});
+  toTop.addEventListener('click', function(){
+    window.scrollTo({top:0, behavior:'smooth'});
+  });
+
+})();
+</script>
+</body>
+</html>
